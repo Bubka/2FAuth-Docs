@@ -152,7 +152,7 @@ The filtering rule
 
     For example, here is the regex to allow registering using any `@example.org` email address :
     
-    `^[A-Za-z0-9._%+-]+@example\.org`
+    `^[A-Za-z0-9._%+-]+@example\.org$`
 
     Leave the field blank to disable the filter.
 
