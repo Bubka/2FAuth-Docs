@@ -1288,6 +1288,31 @@ Default value
 
 :::
 
+### AUTH_PROXY_ALLOWED_ORIGINS
+
+[!badge variant="info" text="string"] [!badge variant="info" text="url"] [!badge variant="info" text="since v9.1"]
+
+:::env-var-dl-wrapper
+
+Description
+:   Comma-separated list of [origins](https://developer.mozilla.org/en-US/docs/Glossary/Origin) (other than the same-origin) allowed to send requests that carry out an action. These are web origins, as `scheme://host[:port]`, not proxy IP addresses. Wildcards are not supported.
+
+    Example:
+    
+    `https://dashboard.example.com,chrome-extension://abcdefghijklmnop`
+
+    Affected requests are write requests like POST, PATCH or PUT, usually forged in the context of CSRF exploit.
+
+    A listed origin does not get its own identity: a request from it is authenticated as the user logged in through the proxy in the browser. Any write this user can perform can then be sent from a page served by that origin.  
+    Browser extensions with host permissions for 2FAuth can also read the responses, so only list an extension you fully trust.
+
+    Only relevant when [AUTHENTICATION_GUARD](#authentication_guard) is set to `reverse-proxy-guard`.
+
+Default value
+:   `null`
+
+:::
+
 ### PROXY_FOR_OUTGOING_REQUESTS
 
 [!badge variant="info" text="string"] [!badge variant="info" text="url"] [!badge variant="info" text="since v5.0"]
@@ -1410,12 +1435,16 @@ Default value
 
 ### BLOCK_OPTAUTH_IMAGELINK_FETCHING
 
-[!badge variant="info" text="boolean"] [!badge variant="info" text="since v6.1"]
+[!badge variant="info" text="boolean"] [!badge variant="info" text="since v6.1"] [!badge variant="danger" text="deprecated since v9.1"]
 
 :::env-var-dl-wrapper
 
 Description
-:   Prevents 2FAuth to fetch image resources linked in OTPauth URIs (encoded in QR Code).
+:   !!!danger
+    Starting with v9.1, 2FAuth no longer handles image resources embedded in otpauth URI, so this variable is now deprecated.
+    !!!
+
+    Prevents 2FAuth to fetch image resources linked in OTPauth URIs (encoded in QR Code).
 
     This is mainly used as a defense against Blind Server-Side Request Forgery (SSRF) attacks, in which the application can be induced to issue a back-end HTTP request to a supplied URL without this being visible from the frontend.
 
