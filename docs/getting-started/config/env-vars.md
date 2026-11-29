@@ -1438,12 +1438,16 @@ Default value
 
 ### BLOCK_OPTAUTH_IMAGELINK_FETCHING
 
-[!badge variant="info" text="boolean"] [!badge variant="info" text="since v6.1"]
+[!badge variant="info" text="boolean"] [!badge variant="info" text="since v6.1"] [!badge variant="danger" text="deprecated since v9.1"]
 
 :::env-var-dl-wrapper
 
 Description
-:   Prevents 2FAuth to fetch image resources linked in OTPauth URIs (encoded in QR Code).
+:   !!!danger
+    Starting with v9.1, 2FAuth no longer handles image resources embedded in otpauth URI, so this variable is now deprecated.
+    !!!
+
+    Prevents 2FAuth to fetch image resources linked in OTPauth URIs (encoded in QR Code).
 
     This is mainly used as a defense against Blind Server-Side Request Forgery (SSRF) attacks, in which the application can be induced to issue a back-end HTTP request to a supplied URL without this being visible from the frontend.
 
