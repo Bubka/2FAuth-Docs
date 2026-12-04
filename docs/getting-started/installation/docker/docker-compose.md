@@ -39,6 +39,12 @@ If you need to rotate the key, use the [`APP_PREVIOUS_KEYS`](/getting-started/co
 
 ---
 
+## Weeny Cloud
+
+The Weeny Cloud recipe installs 2FAuth with Docker and SQLite on your server and supplies a private HTTPS address. Create your first user after the deployment finishes. Keep the data directory and application key together when backing up or restoring your installation.
+
+[Deploy 2FAuth on Weeny Cloud](https://weeny.cloud/deploy/2fauth)
+
 ## Using Docker secrets
 
 Since 2FAuth v6.0, sensitive data like passwords may be handled using Docker secrets. The docker image supports the `_FILE` convention for environment variables that receive sensitive data from a bind mount secret.
